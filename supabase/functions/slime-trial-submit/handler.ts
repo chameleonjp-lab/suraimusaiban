@@ -143,7 +143,7 @@ function safeSuccess(value: unknown): boolean {
 }
 
 export function createSubmitHandler(config: SubmitHandlerConfig): (request: Request) => Promise<Response> {
-  const allowedOrigins = new Set(config.allowedOrigins ?? ["https://chameleonjp-lab.github.io"]);
+  const allowedOrigins = new Set(config.allowedOrigins ?? ["https://chameleonjp-lab.github.io", "https://chameleonjp.com"]);
   const publicKeys = new Set(config.publicKeys.filter(key => key.length > 0 && key.length <= 2048));
   const fetchRpc = config.fetch ?? fetch;
   const now = config.now ?? Date.now;
